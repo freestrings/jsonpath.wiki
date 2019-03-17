@@ -43,50 +43,68 @@ jsonpath-wasm- select-alloc, 93
 > Rust > jsonpath > jsonpath-wasm
 
 
+#### select
 ```bash
 cd benches && ./bench_node_vs_rust.sh
 $..book[?(@.price<30 && @.category==fiction)] (loop 100,000)
 
-Rust: 
+Rust - select: 
 
-real	0m0.862s
-user	0m0.862s
+real	0m1.591s
+user	0m1.591s
 sys	0m0.000s
 
-NodeJs - jsonpath module: 
+NodeJs - jsonpath - query: 
 
-real	0m3.667s
-user	0m4.139s
-sys	0m0.045s
+real	0m5.738s
+user	0m6.235s
+sys	0m0.025s
 
-NodeJs - jsonpath-wasm module - selector: 
+NodeJs - jsonpath-wasm - select:
 
-real	0m5.331s
-user	0m5.494s
-sys	0m0.093s
+real	0m14.204s
+user	0m14.257s
+sys	0m0.288s
 
-NodeJs - jsonpath-wasm module - compile: 
+```
 
-real	0m8.665s
-user	0m8.809s
-sys	0m0.197s
+#### selector, compile
 
-NodeJs - jsonpath-wasm module - compile-alloc: 
+```bash
+Rust - selector: 
 
-real	0m4.014s
-user	0m4.173s
-sys	0m0.088s
+real	0m1.185s
+user	0m1.185s
+sys	0m0.000s
 
-NodeJs - jsonpath-wasm module - select:
+Rust - compile: 
 
-real	0m9.843s
-user	0m9.897s
-sys	0m0.244s
+real	0m1.902s
+user	0m1.898s
+sys	0m0.004s
 
-NodeJs - jsonpath-wasm module - select-alloc:
+NodeJs - jsonpath - query: 
 
-real	0m5.212s
-user	0m5.339s
-sys	0m0.096s
+real	0m5.703s
+user	0m6.139s
+sys	0m0.081s
+
+NodeJs - jsonpath-wasm - selector: 
+
+real	0m7.160s
+user	0m7.313s
+sys	0m0.128s
+
+NodeJs - jsonpath-wasm - compile: 
+
+real	0m12.673s
+user	0m12.738s
+sys	0m0.276s
+
+NodeJs - jsonpath-wasm - compile-alloc: 
+
+real	0m5.862s
+user	0m6.056s
+sys	0m0.085s
 
 ```
