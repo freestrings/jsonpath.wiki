@@ -39,7 +39,7 @@ let json_obj = json!({
     "expensive": 10
 });
 
-let mut selector = jsonpath::selector(json_obj);
+let mut selector = jsonpath::selector(&json_obj);
 
 ```
 
