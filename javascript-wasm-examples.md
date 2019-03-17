@@ -1,4 +1,4 @@
-# javascript - examples
+# javascript-wasm - examples
 
 **Webassembly demo**: https://freestrings.github.io/jsonpath/
 
