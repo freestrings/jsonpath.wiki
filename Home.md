@@ -1,6 +1,6 @@
-# 기본사용
+# Simple example
 
-문서: https://docs.rs/jsonpath_lib/0.1.6/jsonpath_lib
+documentation: https://docs.rs/jsonpath_lib/0.1.6/jsonpath_lib
 
 ```toml
 
