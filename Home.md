@@ -1,63 +1,53 @@
-# Simple example
+# Simple usage
 
-documentation: https://docs.rs/jsonpath_lib/0.1.6/jsonpath_lib
+Documentation: https://docs.rs/crate/jsonpath_lib/
 
 ```toml
-
 [dependencies]
 jsonpath_lib = "0.1"
-
+serde = "1.0"
+serde_json = "1.0"
 ```
 
+
+
 ```rust
-extern crate jsonpath_lib;
+
+extern crate jsonpath_lib as jsonpath;
+extern crate serde;
+extern crate serde_json;
+
+use serde::{Deserialize};
+
+#[derive(Deserialize, PartialEq, Debug)]
+struct Person {
+    name: String,
+    age: u8,
+    phones: Vec<String>,
+}
 
 fn main() {
-    let _ = jsonpath_lib::select_str(
-            r#"
+    let ret: Person = jsonpath::select_as(r#"
+    {
+        "person":
             {
-                "store": {
-                    "book": [
-                        {
-                            "category": "reference",
-                            "author": "Nigel Rees",
-                            "title": "Sayings of the Century",
-                            "price": 8.95
-                        },
-                        {
-                            "category": "fiction",
-                            "author": "Evelyn Waugh",
-                            "title": "Sword of Honour",
-                            "price": 12.99
-                        },
-                        {
-                            "category": "fiction",
-                            "author": "Herman Melville",
-                            "title": "Moby Dick",
-                            "isbn": "0-553-21311-3",
-                            "price": 8.99
-                        },
-                        {
-                            "category": "fiction",
-                            "author": "J. R. R. Tolkien",
-                            "title": "The Lord of the Rings",
-                            "isbn": "0-395-19395-8",
-                            "price": 22.99
-                        }
-                    ],
-                    "bicycle": {
-                        "color": "red",
-                        "price": 19.95
-                    }
-                },
-                "expensive": 10
+                "name": "Doe John",
+                "age": 44,
+                "phones": [
+                    "+44 1234567",
+                    "+44 2345678"
+                ]
             }
-        "#
-        , r#"$..book[?(
-            (@.price == 12.99 || $.store.bicycle.price < @.price)
-            || @.category == "reference")
-        ]"#
-    ).unwrap();
+    }
+    "#, "$.person").unwrap();
+
+    let person = Person {
+        name: "Doe John".to_string(),
+        age: 44,
+        phones: vec!["+44 1234567".to_string(), "+44 2345678".to_string()],
+    };
+
+    assert_eq!(person, ret);
 }
 ```
 
