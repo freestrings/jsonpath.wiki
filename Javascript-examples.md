@@ -1,8 +1,8 @@
-# javascript-wasm - examples
+# Javascript - examples
 
-**Webassembly demo**: https://freestrings.github.io/jsonpath/
+**Demo( Webassembly Version )**: https://freestrings.github.io/jsonpath/
 
-json 데이터 *(참고 사이트: https://github.com/json-path/JsonPath)*
+JSON 데이터 *(Sample data reference: https://github.com/json-path/JsonPath)*
 
 ```javascript
 {
