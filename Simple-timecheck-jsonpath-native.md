@@ -12,21 +12,22 @@ $..book[?(@.price<30 && @.category==fiction)] (loop 100000)
 
 Rust - select: 
 
-real	0m1.339s
-user	0m1.339s
+real	0m0.567s
+user	0m0.566s
 sys	0m0.000s
 
 NodeJs - jsonpath - query: 
 
-real	0m5.809s
-user	0m6.273s
-sys	0m0.037s
+real	0m5.890s
+user	0m6.348s
+sys	0m0.065s
 
 NodeJs - jsonpath-rs - select:
 
-real	0m2.899s
-user	0m3.108s
-sys	0m0.020s
+real	0m3.885s
+user	0m4.095s
+sys	0m0.032s
+
 ```
 
 #### selector, compile
@@ -34,31 +35,31 @@ sys	0m0.020s
 ```bash
 Rust - selector: 
 
-real	0m0.978s
-user	0m0.978s
-sys	0m0.000s
+real	0m0.522s
+user	0m0.517s
+sys	0m0.004s
 
 Rust - compile: 
 
-real	0m1.735s
-user	0m1.731s
+real	0m0.326s
+user	0m0.322s
 sys	0m0.004s
 
 NodeJs - jsonpath - query: 
 
-real	0m5.927s
-user	0m6.372s
-sys	0m0.064s
+real	0m5.768s
+user	0m6.225s
+sys	0m0.061s
 
 NodeJs - jsonpath-rs - selector: 
 
-real	0m1.483s
-user	0m1.690s
-sys	0m0.022s
+real	0m1.641s
+user	0m1.889s
+sys	0m0.016s
 
 NodeJs - jsonpath-rs - compile: 
 
-real	0m2.706s
-user	0m2.918s
-sys	0m0.012s
+real	0m2.883s
+user	0m3.137s
+sys	0m0.010s
 ```
