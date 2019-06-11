@@ -6,8 +6,8 @@
 
 * NodeJS: 11.0
 
-
 ```bash
+./bench_native.sh
 $..book[?(@.price<30 && @.category==fiction)] (loop 100000)
 
 Rust - select: 
@@ -33,6 +33,9 @@ sys	0m0.032s
 #### selector, compile
 
 ```bash
+./bench_native.sh extra
+$..book[?(@.price<30 && @.category==fiction)] (loop 100000)
+
 Rust - selector: 
 
 real	0m0.522s
