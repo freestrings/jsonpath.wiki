@@ -40,9 +40,10 @@ jsonpath-wasm- select, 159
 
 
 #### select
-./bench_wasm.sh
 
 ```bash
+./bench_wasm.sh
+
 $..book[?(@.price<30 && @.category==fiction)] (loop 100000)
 
 Rust - select: 
@@ -65,9 +66,12 @@ sys	0m0.209s
 ```
 
 #### selector, compile
-./bench_wasm.sh extra
 
 ```bash
+./bench_wasm.sh extra
+
+$..book[?(@.price<30 && @.category==fiction)] (loop 100000)
+
 Rust - selector: 
 
 real	0m0.520s
