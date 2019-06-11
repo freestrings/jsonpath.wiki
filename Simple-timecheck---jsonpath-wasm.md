@@ -10,30 +10,26 @@
 '$..book[?(@.price<30 && @.category=="fiction")]' (loop 2,000)
 ```
 
-#### Chrome: 72.0
+#### Chrome: 75.0
 
 > Something to wrong in chrome
 
 ```
-jsonpath, 166
-jsonpath-wasm- selector, 256
-jsonpath-wasm- compile, 1168
-jsonpath-wasm- compile-alloc, 645
-jsonpath-wasm- select, 3224
-jsonpath-wasm- select-alloc, 1427
+jsonpath, 177
+jsonpath-wasm- selector, 133
+jsonpath-wasm- compile, 509
+jsonpath-wasm- select, 1050
 ```
 
-#### Firefox: 65.0
+#### Firefox: 67.0
 
 > jsonpath-wasm is faster than jsonpath
 
 ```
-jsonpath, 125
-jsonpath-wasm- selector, 101
-jsonpath-wasm- compile, 169
-jsonpath-wasm- compile-alloc, 78
-jsonpath-wasm- select, 186
-jsonpath-wasm- select-alloc, 93
+jsonpath, 186
+jsonpath-wasm- selector, 86
+jsonpath-wasm- compile, 126
+jsonpath-wasm- select, 159
 ```
 
 ### NodeJs
@@ -44,67 +40,67 @@ jsonpath-wasm- select-alloc, 93
 
 
 #### select
+./bench_wasm.sh
+
 ```bash
-cd benches && ./bench_node_vs_rust.sh
-$..book[?(@.price<30 && @.category==fiction)] (loop 100,000)
+$..book[?(@.price<30 && @.category==fiction)] (loop 100000)
 
 Rust - select: 
 
-real	0m1.591s
-user	0m1.591s
+real	0m0.594s
+user	0m0.594s
 sys	0m0.000s
 
 NodeJs - jsonpath - query: 
 
-real	0m5.738s
-user	0m6.235s
-sys	0m0.025s
+real	0m5.674s
+user	0m6.194s
+sys	0m0.037s
 
 NodeJs - jsonpath-wasm - select:
 
-real	0m14.204s
-user	0m14.257s
-sys	0m0.288s
-
+real	0m9.022s
+user	0m9.148s
+sys	0m0.209s
 ```
 
 #### selector, compile
+./bench_wasm.sh extra
 
 ```bash
 Rust - selector: 
 
-real	0m1.185s
-user	0m1.185s
+real	0m0.520s
+user	0m0.520s
 sys	0m0.000s
 
 Rust - compile: 
 
-real	0m1.902s
-user	0m1.898s
+real	0m0.343s
+user	0m0.338s
 sys	0m0.004s
 
 NodeJs - jsonpath - query: 
 
-real	0m5.703s
-user	0m6.139s
-sys	0m0.081s
+real	0m5.937s
+user	0m6.415s
+sys	0m0.084s
 
 NodeJs - jsonpath-wasm - selector: 
 
-real	0m7.160s
-user	0m7.313s
-sys	0m0.128s
+real	0m4.449s
+user	0m4.679s
+sys	0m0.065s
 
 NodeJs - jsonpath-wasm - compile: 
 
-real	0m12.673s
-user	0m12.738s
-sys	0m0.276s
+real	0m7.470s
+user	0m7.626s
+sys	0m0.168s
 
-NodeJs - jsonpath-wasm - compile-alloc: 
+NodeJs - jsonpath-wasm - Selector: 
 
-real	0m5.862s
-user	0m6.056s
-sys	0m0.085s
-
+real	0m8.050s
+user	0m8.237s
+sys	0m0.173s
 ```
